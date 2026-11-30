@@ -9,10 +9,11 @@ class Categoria extends Model
     protected $fillable = [
         'nombre',
         'descripcion',
-    ]
-}
+    ];
 
-public function producto()
-{
-    return $this->hasMany(Producto::class, 'id_categoria')
+
+    public function producto()
+    {
+        return $this->hasMany(Producto::class, 'id_categoria');
+    }
 }

@@ -12,10 +12,11 @@ class Producto extends Model
         'stock',
         'ruta_imagen',
         'id_categoria',
-    ]
-}
+    ];
 
-public function categoria()
-{
-    return $this->belongsTo(Categoria::class, 'id_categoria');
+
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'id_categoria');
+    }
 }
