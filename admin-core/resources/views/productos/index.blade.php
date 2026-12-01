@@ -18,6 +18,10 @@
             <td>{{$producto->precio}}</td>
             <td>{{$producto->stock}}</td>
             <td>{{$producto->categoria->nombre}}</td>
+
+            <td>
+                <a href="{{ route('productos.edit', $producto->id) }}" class="btn btn-warning btn-sm"> Editar </a>
+            </td>
         </tr>
         @endforeach
     </table>

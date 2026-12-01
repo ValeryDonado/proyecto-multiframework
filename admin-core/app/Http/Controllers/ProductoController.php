@@ -6,6 +6,7 @@ use App\Models\Categoria;
 use App\Models\Producto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductoController extends Controller
 {
@@ -34,7 +35,20 @@ class ProductoController extends Controller
         ]);
 
         if ($request->hasFile('imagen')) {
-            $datos['ruta_imagen'] = $request->file('imagen')->store('productos', 'public');
+
+            $imagen = $request->file('imagen');
+        
+            // Crear un nombre basado en el producto
+            $nombre = Str::slug($datos['nombre'])
+                    . '_' . uniqid()
+                    . '.' . $imagen->extension();
+        
+            // Guardar la imagen
+            $datos['ruta_imagen'] = $imagen->storeAs(
+                'productos',
+                $nombre,
+                'public'
+            );
         }
 
         unset($datos['imagen']);
