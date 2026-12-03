@@ -11,15 +11,19 @@
 }
 
 /* ============ BASE ============ */
-html {
-    font-size: 18px;
-}
+html { font-size: 17px; }
+
 body {
     font-family: var(--fuente-texto);
     font-weight: 300;
     color: var(--musgo);
-    background-color: var(--crema);
+    background: linear-gradient(135deg, #EEF3DA 0%, var(--pistacho) 100%);
+    min-height: 100vh;
 }
+
+#app { position: relative; z-index: 1; }
+
+a { text-decoration: none; }
 
 h1, h2, h3 {
     font-family: var(--fuente-titulo);
@@ -28,54 +32,189 @@ h1, h2, h3 {
 }
 
 .subtitulo-admin { color: var(--rosa); letter-spacing: 0.03em; }
-
-/* ============ BARRA DE NAVEGACIÓN ============ */
-.barra-admin {
-    background-color: var(--crema);
-    border-bottom: 1px solid rgba(74, 89, 51, 0.2);
-    box-shadow: 0 2px 10px rgba(74, 89, 51, 0.06);
-}
-
-.logo-admin { height: 50px; width: auto; }
-
-.marca-admin {
-    font-family: var(--fuente-titulo);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--vino);
-    letter-spacing: 0.08em;
-}
-
-.enlace-admin {
-    color: var(--musgo) !important;
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
+.fecha-dash {
+    color: var(--rosa);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 0.5rem 1rem !important;
-    border-bottom: 2px solid transparent;
+    font-size: 0.8rem;
 }
-.enlace-admin:hover { color: var(--rosa) !important; }
-.enlace-admin.activo {
-    color: var(--vino) !important;
-    border-bottom-color: var(--rosa);
+
+/* ============ TABLERO (marco general) ============ */
+.tablero {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    width: calc(100% - 2rem);
+    max-width: 1440px;
+    min-height: calc(100vh - 3rem);
+    margin: 1.5rem auto;
+    background-color: var(--crema);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(74, 89, 51, 0.25);
+}
+
+.contenido { padding: 2rem 2.2rem; min-width: 0; }
+
+/* ============ MENÚ LATERAL ============ */
+.barra-lateral {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--musgo);
+    color: var(--pistacho);
+    padding: 2rem 0 1.5rem;
+    overflow: hidden;
+}
+
+.marca-lateral { padding: 0 1.3rem 1.8rem; text-align: center; }
+
+.logo-aro {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.2rem;
+    padding: 16px;
+    border-radius: 50%;
+    background-color: var(--crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logo-aro img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* Aro punteado que gira muy despacio */
+.logo-aro::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--lima);
+    animation: girar 40s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.rol-admin {
+    color: var(--lima);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+}
+.correo-admin {
+    display: block;
+    color: rgba(221, 233, 184, 0.7);
+    font-size: 0.75rem;
+    word-break: break-all;
+    margin-top: 0.2rem;
+}
+
+.menu-lateral { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.5rem; }
+
+.item-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-left: 1rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 50rem 0 0 50rem;
+    color: var(--pistacho);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: padding-left 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+.item-menu i { font-size: 1.1rem; }
+.item-menu:hover { color: #fff; padding-left: 1.6rem; background-color: rgba(255, 255, 255, 0.06); }
+
+/* Pestaña activa: se une al contenido */
+.item-menu.activo {
+    background-color: var(--crema);
+    color: var(--vino);
+    font-weight: 500;
+    padding-left: 1.2rem;
+}
+
+.zona-inferior {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding: 1.5rem 1.3rem 0;
 }
 
 /* Botón destacado "Ver tienda" */
-.btn-tienda {
-    background-color: var(--rosa);
-    color: #fff;
+.btn-tienda-lateral {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--lima);
+    color: var(--vino);
     border-radius: 50rem;
-    padding: 0.45rem 1.3rem;
-    font-size: 0.85rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
     letter-spacing: 0.05em;
-    box-shadow: 0 4px 12px rgba(154, 75, 90, 0.35);
-    transition: all 0.2s ease;
+    box-shadow: 0 6px 16px rgba(195, 217, 110, 0.3);
+    transition: all 0.25s ease;
 }
-.btn-tienda:hover {
-    background-color: var(--vino);
-    color: #fff;
-    transform: translateY(-1px);
+.btn-tienda-lateral:hover {
+    background-color: #fff;
+    color: var(--vino);
+    transform: translateY(-2px);
 }
+
+.etiqueta-lateral {
+    color: var(--lima);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    margin: 1.4rem 0 0.6rem;
+}
+.reponer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+}
+.reponer-item span {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.reponer-item b {
+    background-color: var(--lima);
+    color: var(--vino);
+    border-radius: 50rem;
+    padding: 0 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+.reponer-item b.cero { background-color: var(--rosa); color: #fff; }
+.reponer-vacio, .reponer-mas {
+    display: block;
+    font-size: 0.82rem;
+    color: rgba(221, 233, 184, 0.8);
+    margin: 0;
+}
+
+.cerrar-sesion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+    color: var(--pistacho);
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+.cerrar-sesion:hover { color: #fff; opacity: 1; }
+
+/* ============ PANTALLAS SIN SESIÓN ============ */
+.barra-invitado { text-align: center; padding: 1.5rem 0 0.5rem; }
+.barra-invitado img { height: 90px; width: auto; }
 
 /* ============ BOTONES ============ */
 .btn-flor {
@@ -108,17 +247,14 @@ h1, h2, h3 {
 }
 .btn-borrar:hover { background-color: var(--vino); color: #fff; }
 
-/* ============ TABLA DE INVENTARIO ============ */
+/* ============ INVENTARIO (tabla) ============ */
 .caja-tabla {
     background-color: #fff;
-    border: 1px solid rgba(154, 75, 90, 0.25);
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(101, 30, 41, 0.07);
+    box-shadow: 0 6px 20px rgba(74, 89, 51, 0.08);
 }
-
 .tabla-inventario { margin: 0; }
-
 .tabla-inventario thead th {
     background-color: var(--vino);
     color: var(--pistacho);
@@ -129,7 +265,6 @@ h1, h2, h3 {
     padding: 1rem;
     border: none;
 }
-
 .tabla-inventario tbody td {
     padding: 0.85rem 1rem;
     vertical-align: middle;
@@ -137,7 +272,7 @@ h1, h2, h3 {
 }
 .tabla-inventario tbody tr:hover { background-color: rgba(221, 233, 184, 0.4); }
 
-.nombre-producto {
+.nombre-producto, .item-nombre {
     font-family: var(--fuente-titulo);
     font-size: 1.2rem;
     font-weight: 600;
@@ -174,3 +309,120 @@ h1, h2, h3 {
 .stock-agotado { background-color: var(--vino); color: #fff; }
 
 .vacio { color: var(--rosa); }
+
+/* ============ DASHBOARD ============ */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+.aparece {
+    opacity: 0;
+    animation: aparecer 0.7s ease forwards;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+}
+
+/* Tarjetas de colores */
+.tarjeta-color {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 16px;
+    padding: 1.3rem 1.4rem;
+    color: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tarjeta-color:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(74, 89, 51, 0.25); }
+.fondo-lima { background-color: var(--lima); color: var(--vino); }
+.fondo-musgo { background-color: var(--musgo); }
+.fondo-vino { background-color: var(--vino); }
+
+.tarjeta-color .adorno {
+    position: absolute;
+    right: -8px;
+    bottom: -18px;
+    font-size: 5.5rem;
+    opacity: 0.18;
+    transition: transform 0.6s ease;
+}
+.tarjeta-color:hover .adorno { transform: rotate(-12deg) scale(1.08); }
+
+.tarjeta-etiqueta {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+.tarjeta-valor {
+    margin: 0.2rem 0;
+    font-family: var(--fuente-titulo);
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+.tarjeta-nota { margin: 0; font-size: 0.8rem; opacity: 0.85; }
+
+/* Paneles */
+.panel-dash {
+    height: 100%;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 6px 20px rgba(74, 89, 51, 0.08);
+}
+.panel-titulo { font-size: 1.4rem; margin: 0; }
+.panel-sub { font-size: 0.8rem; color: var(--rosa); margin: 0 0 1rem; }
+.grafica { position: relative; height: 280px; }
+.enlace-ver { color: var(--rosa); font-size: 0.85rem; }
+.enlace-ver:hover { color: var(--vino); text-decoration: underline; }
+
+/* Lista de últimos productos */
+.tabla-lista { margin: 0; }
+.tabla-lista thead th {
+    background: transparent;
+    border: 0;
+    color: var(--rosa);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 0.6rem;
+}
+.tabla-lista tbody td {
+    border-color: rgba(74, 89, 51, 0.1);
+    padding: 0.75rem 0.5rem;
+    vertical-align: middle;
+}
+
+.circulo-stock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.circulo-ok { background-color: var(--lima); color: var(--vino); }
+.circulo-bajo { background-color: var(--rosa); color: #fff; }
+.circulo-agotado { background-color: var(--vino); color: #fff; }
+
+/* ============ PANTALLAS PEQUEÑAS ============ */
+@media (max-width: 991.98px) {
+    .tablero { grid-template-columns: 1fr; width: 100%; min-height: 100vh; margin: 0; border-radius: 0; }
+    .barra-lateral { padding: 1.2rem 0 1rem; }
+    .marca-lateral { padding-bottom: 1rem; }
+    .logo-aro { width: 84px; height: 84px; padding: 12px; margin-bottom: 0.8rem; }
+    .menu-lateral { flex-direction: row; justify-content: center; padding: 0 1rem; }
+    .item-menu { margin-left: 0; border-radius: 50rem; }
+    .zona-inferior { padding-top: 1rem; }
+    .bloque-reponer { display: none; }
+    .contenido { padding: 1.3rem; }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .aparece { animation: none; opacity: 1; }
+    .logo-aro::after { animation: none; }
+}
