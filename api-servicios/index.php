@@ -4,6 +4,14 @@ use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 
+// Entrega los archivos estáticos de la carpeta /vista (css, js, img)
+if (PHP_SAPI === 'cli-server') {
+    $ruta = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    if (str_starts_with($ruta, '/vista/') && is_file(__DIR__.$ruta)) {
+        return false;
+    }
+}
+
 require __DIR__ . '/vendor/autoload.php';
 require 'conexion.php';
 
@@ -70,7 +78,7 @@ $app->post('/api/productos/descontar', function (Request $request, Response $res
 });
 
 $app->get('/tienda', function (Request $request, Response $response) {
-    $response->getBody()->write(file_get_contents('vista/votanica.html'));
+    $response->getBody()->write(file_get_contents('vista/tienda.html'));
     return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
 });
 

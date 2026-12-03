@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Votanica | Plantas de interior</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="/vista/css/tienda.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+            <nav class="enlaces d-none d-md-flex gap-4">
+                <a href="#inicio">Inicio</a>
+                <a href="#filosofia">Filosofía</a>
+                <a href="#catalogo">Catálogo</a>
+            </nav>
+
+            <a href="#inicio" class="marca text-center">
+                <img src="/vista/img/logo.png" alt="Logo Votanica" class="logo">
+                <span class="marca-nombre">Votanica</span>
+                <span class="marca-lema">plantas de interior</span>
+            </a>
+
+            <a href="#catalogo" class="btn btn-flor btn-sm">Ver plantas</a>
+        </div>
+    </header>
+
+    <!-- INICIO (HERO) -->
+    <section id="inicio" class="hero d-flex align-items-center justify-content-center text-center">
+        <div class="container">
+            <h1 class="hero-titulo">Plantas que dan vida a tu hogar,</h1>
+            <p class="hero-script">todo el año</p>
+            <a href="#catalogo" class="btn btn-flor-claro mt-3">Descubrir el catálogo</a>
+        </div>
+    </section>
+
+    <!-- FILOSOFÍA -->
+    <section id="filosofia" class="filosofia py-5">
+        <div class="container text-center">
+            <h2 class="titulo-seccion">Nuestra filosofía</h2>
+            <p class="texto-filosofia mx-auto">
+                En Votanica cada planta se elige con cariño. Creemos que un espacio
+                con vida se siente más cálido, y que cuidar de algo verde es una
+                forma sencilla de regalarnos calma.
+            </p>
+            <p class="script-acento">cada hoja cuenta una historia</p>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO (la app de Vue se monta aquí) -->
+    <section id="catalogo" class="catalogo py-5">
+        <div id="app" class="container">
+
+            <div class="text-center mb-4">
+                <h2 class="titulo-seccion">Lo que floreció hoy</h2>
+                <p class="subtitulo">Elige tu próxima planta</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="row g-2 justify-content-center mb-4">
+                <div class="col-12 col-md-5">
+                    <input v-model="busqueda" type="text" class="form-control campo-flor"
+                        placeholder="Buscar por nombre o categoría">
+                </div>
+                <div class="col-7 col-md-3">
+                    <select v-model="categoriaElegida" class="form-select campo-flor">
+                        <option value="">Todas las categorías</option>
+                        <option v-for="c in categorias" :key="c" :value="c">{{ c }}</option>
+                    </select>
+                </div>
+                <div class="col-5 col-md-2">
+                    <div class="btn-group w-100">
+                        <button class="btn btn-vista" :class="{ activo: vista === 'tarjetas' }"
+                                @click="vista = 'tarjetas'">Tarjetas</button>
+                        <button class="btn btn-vista" :class="{ activo: vista === 'tabla' }"
+                                @click="vista = 'tabla'">Tabla</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso de compra -->
+            <div v-if="mensaje" class="aviso alert shadow" :class="'alert-' + tipo">{{ mensaje }}</div>
+
+            <!-- Cargando / vacío -->
+            <p v-if="cargando" class="text-center estado">Cargando plantas…</p>
+            <p v-else-if="filtrados.length === 0" class="text-center estado">
+                No encontramos plantas con esa búsqueda.
+            </p>
+
+            <!-- Vista de tarjetas -->
+            <div v-if="vista === 'tarjetas'" class="row g-3 g-lg-4">
+                <div v-for="p in filtrados" :key="p.id" class="col-6 col-md-4 col-lg-3">
+                    <article class="tarjeta h-100">
+                        <img v-if="p.ruta_imagen" :src="imagen(p)" :alt="p.nombre" class="foto">
+                        <div v-else class="foto sin-foto">Sin imagen</div>
+
+                        <div class="tarjeta-cuerpo">
+                            <span class="etiqueta">{{ p.categoria }}</span>
+                            <h3 class="producto-nombre">{{ p.nombre }}</h3>
+                            <p class="producto-precio">{{ formato(p.precio) }}</p>
+                            <p class="producto-stock">Disponibles: {{ p.stock }}</p>
+                            <button class="btn btn-flor w-100" :disabled="sinStock(p)" @click="comprar(p.id)">
+                                {{ sinStock(p) ? 'Agotado' : 'Simular compra' }}
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Vista de tabla -->
+            <div v-else class="table-responsive">
+                <table class="table tabla-flor align-middle">
+                    <thead>
+                        <tr>
+                            <th>Foto</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="p in filtrados" :key="p.id">
+                            <td>
+                                <img v-if="p.ruta_imagen" :src="imagen(p)" :alt="p.nombre" class="mini-foto">
+                                <div v-else class="mini-foto sin-foto"></div>
+                            </td>
+                            <td>{{ p.nombre }}</td>
+                            <td>{{ p.categoria }}</td>
+                            <td>{{ formato(p.precio) }}</td>
+                            <td>{{ p.stock }}</td>
+                            <td class="text-end">
+                                <button class="btn btn-flor btn-sm" :disabled="sinStock(p)" @click="comprar(p.id)">
+                                    {{ sinStock(p) ? 'Agotado' : 'Simular compra' }}
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie text-center py-4">
+        <span class="marca-nombre">Votanica</span>
+        <p class="mb-0">Compra simulada con fines académicos</p>
+    </footer>
+
+    <!-- Scripts: primero Vue y después el módulo propio -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script src="/vista/js/tienda.js"></script>
+</body>
+</html>
