@@ -69,4 +69,9 @@ $app->post('/api/productos/descontar', function (Request $request, Response $res
     return $respuesta;
 });
 
+$app->get('/tienda', function (Request $request, Response $response) {
+    $response->getBody()->write(file_get_contents('vista/votanica.html'));
+    return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
+});
+
 $app->run();
