@@ -1,0 +1,176 @@
+/* ============ VARIABLES (paleta del hélebo) ============ */
+:root {
+    --vino: #651E29;
+    --lima: #C3D96E;
+    --pistacho: #DDE9B8;
+    --rosa: #9A4B5A;
+    --musgo: #4A5933;
+    --crema: #F7F4EA;
+    --fuente-titulo: 'Cormorant Garamond', serif;
+    --fuente-texto: 'Jost', sans-serif;
+}
+
+/* ============ BASE ============ */
+html {
+    font-size: 18px;
+}
+body {
+    font-family: var(--fuente-texto);
+    font-weight: 300;
+    color: var(--musgo);
+    background-color: var(--crema);
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    color: var(--vino);
+}
+
+.subtitulo-admin { color: var(--rosa); letter-spacing: 0.03em; }
+
+/* ============ BARRA DE NAVEGACIÓN ============ */
+.barra-admin {
+    background-color: var(--crema);
+    border-bottom: 1px solid rgba(74, 89, 51, 0.2);
+    box-shadow: 0 2px 10px rgba(74, 89, 51, 0.06);
+}
+
+.logo-admin { height: 50px; width: auto; }
+
+.marca-admin {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--vino);
+    letter-spacing: 0.08em;
+}
+
+.enlace-admin {
+    color: var(--musgo) !important;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem !important;
+    border-bottom: 2px solid transparent;
+}
+.enlace-admin:hover { color: var(--rosa) !important; }
+.enlace-admin.activo {
+    color: var(--vino) !important;
+    border-bottom-color: var(--rosa);
+}
+
+/* Botón destacado "Ver tienda" */
+.btn-tienda {
+    background-color: var(--rosa);
+    color: #fff;
+    border-radius: 50rem;
+    padding: 0.45rem 1.3rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 12px rgba(154, 75, 90, 0.35);
+    transition: all 0.2s ease;
+}
+.btn-tienda:hover {
+    background-color: var(--vino);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* ============ BOTONES ============ */
+.btn-flor {
+    background-color: var(--rosa);
+    border: 1px solid var(--rosa);
+    color: #fff;
+    border-radius: 50rem;
+    padding: 0.5rem 1.3rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+}
+.btn-flor:hover { background-color: var(--vino); border-color: var(--vino); color: #fff; }
+
+.btn-editar {
+    border: 1px solid var(--musgo);
+    color: var(--musgo);
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.9rem;
+}
+.btn-editar:hover { background-color: var(--musgo); color: #fff; }
+
+.btn-borrar {
+    border: 1px solid var(--vino);
+    color: var(--vino);
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.9rem;
+}
+.btn-borrar:hover { background-color: var(--vino); color: #fff; }
+
+/* ============ TABLA DE INVENTARIO ============ */
+.caja-tabla {
+    background-color: #fff;
+    border: 1px solid rgba(154, 75, 90, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(101, 30, 41, 0.07);
+}
+
+.tabla-inventario { margin: 0; }
+
+.tabla-inventario thead th {
+    background-color: var(--vino);
+    color: var(--pistacho);
+    font-weight: 400;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem;
+    border: none;
+}
+
+.tabla-inventario tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+    border-color: rgba(74, 89, 51, 0.12);
+}
+.tabla-inventario tbody tr:hover { background-color: rgba(221, 233, 184, 0.4); }
+
+.nombre-producto {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--vino);
+}
+
+.mini-foto {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+.sin-foto { background-color: var(--pistacho); }
+
+.etiqueta {
+    background-color: var(--pistacho);
+    color: var(--musgo);
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.8rem;
+}
+
+.stock {
+    display: inline-block;
+    min-width: 2.6rem;
+    text-align: center;
+    border-radius: 50rem;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.85rem;
+}
+.stock-ok { background-color: var(--pistacho); color: var(--musgo); }
+.stock-bajo { background-color: var(--lima); color: var(--vino); }
+.stock-agotado { background-color: var(--vino); color: #fff; }
+
+.vacio { color: var(--rosa); }
