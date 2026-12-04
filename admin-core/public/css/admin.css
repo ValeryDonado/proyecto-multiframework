@@ -408,6 +408,113 @@ h1, h2, h3 {
 .circulo-bajo { background-color: var(--rosa); color: #fff; }
 .circulo-agotado { background-color: var(--vino); color: #fff; }
 
+/* ============ LOGIN ============ */
+:root {
+    --vino: #651E29;
+    --lima: #C3D96E;
+    --pistacho-claro: #DDE9B8;
+    --rosa-vino: #9A4B5A;
+    --musgo-oscuro: #4A5933;
+}
+
+/* Tarjeta */
+.tarjeta-login {
+    border: none;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 18px 40px rgba(74, 89, 51, 0.18);
+    overflow: hidden;
+    margin-top: 1.5rem;
+}
+
+.tarjeta-login .card-body {
+    padding: 2rem 2.2rem 2.2rem;
+}
+
+/* Encabezado */
+.encabezado-login {
+    background-color: var(--musgo-oscuro);
+    border-bottom: 3px solid var(--lima);
+    text-align: center;
+    padding: 1.2rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+/* Etiquetas */
+.etiqueta-login {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--rosa-vino);
+}
+
+/* Campos */
+.campo-login {
+    font-family: 'Jost', sans-serif;
+    border: 1.5px solid var(--pistacho-claro);
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+    background-color: #fbfdf4;
+    color: var(--musgo-oscuro);
+}
+
+.campo-login:focus {
+    border-color: var(--rosa-vino);
+    box-shadow: 0 0 0 0.2rem rgba(154, 75, 90, 0.18);
+    background-color: #fff;
+}
+
+/* Casilla "Remember Me" */
+.check-login:checked {
+    background-color: var(--vino);
+    border-color: var(--vino);
+}
+
+.check-login:focus {
+    border-color: var(--rosa-vino);
+    box-shadow: 0 0 0 0.2rem rgba(154, 75, 90, 0.18);
+}
+
+.texto-recordar {
+    font-family: 'Jost', sans-serif;
+    color: var(--musgo-oscuro);
+}
+
+/* Botón (.btn.btn-flor-login le gana a .btn-primary de Bootstrap) */
+.btn.btn-flor-login {
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    background-color: var(--rosa-vino);
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    padding: 0.65rem 2rem;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn.btn-flor-login:hover,
+.btn.btn-flor-login:focus {
+    background-color: var(--vino);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Enlace "Forgot Your Password?" (le gana a .btn-link de Bootstrap) */
+.btn.btn-link.enlace-login {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--rosa-vino);
+    text-decoration: none;
+}
+
+.btn.btn-link.enlace-login:hover {
+    color: var(--vino);
+    text-decoration: underline;
+}
 /* ============ PANTALLAS PEQUEÑAS ============ */
 @media (max-width: 991.98px) {
     .tablero { grid-template-columns: 1fr; width: 100%; min-height: 100vh; margin: 0; border-radius: 0; }
