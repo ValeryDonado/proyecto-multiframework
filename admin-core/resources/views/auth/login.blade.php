@@ -8,6 +8,15 @@
                 <div class="card-header encabezado-login">{{ __('Login') }}</div>
 
                 <div class="card-body">
+                    @if (Route::has('register'))
+                    <div class="row mt-3">
+                        <div class="col-md-8 offset-md-4">
+                            <a class="btn btn-link enlace-login" href="{{ route('register') }}">
+                                ¿No tienes cuenta? Regístrate
+                            </a>
+                        </div>
+                    </div>
+                    @endif
                     <form method="POST" action="{{ route('login') }}">
                         @csrf
 
