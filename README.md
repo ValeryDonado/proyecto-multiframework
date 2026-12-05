@@ -145,7 +145,3 @@ Tienda pública:
 ## Cómo se conectan las dos aplicaciones
 
 El panel de Laravel y la API de Slim usan la misma base de datos. Si el administrador cambia el stock en el panel, la tienda lo muestra. Si alguien simula una compra en la tienda, el administrador ve el stock nuevo en el panel.
-
-## Autor
-
-Desarrollado por Valery. Proyecto académico del programa de Programación de Software.
