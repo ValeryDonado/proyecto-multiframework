@@ -8,6 +8,8 @@ Sistema de inventario para una tienda de plantas de interior. Son dos aplicacion
 - api-servicios: API REST hecha con Slim y tienda pública hecha con Bootstrap 5 y Vue 3.
 - base-de-datos: script SQL de respaldo de la base de datos.
 
+*Para la demostración:* inicia sesión en el panel de admin-core, pulsa *Ver tienda* en el menú lateral y se abre la tienda pública, donde se pueden añadir productos al carrito y simular la compra. 
+
 ## Tecnologías
 
 - PHP 8.3

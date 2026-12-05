@@ -82,4 +82,66 @@ $app->get('/tienda', function (Request $request, Response $response) {
     return $response->withHeader('Content-Type', 'text/html; charset=utf-8');
 });
 
+$app->post('/api/productos/descontar-varios', function (Request $request, Response $response) {
+    $datos = $request->getParsedBody();
+    $items = $datos['items'] ?? [];
+
+    $respuesta = $response->withHeader('Content-Type', 'application/json');
+
+    if (!is_array($items) || count($items) === 0) {
+        $respuesta->getBody()->write(json_encode(['error' => 'El carrito está vacío'], JSON_UNESCAPED_UNICODE));
+        return $respuesta->withStatus(400);
+    }
+
+    // Junta las cantidades si un mismo producto viene repetido
+    $agrupados = [];
+    foreach ($items as $item) {
+        $id = (int) ($item['id'] ?? 0);
+        $cantidad = (int) ($item['cantidad'] ?? 0);
+
+        if ($id <= 0 || $cantidad <= 0) {
+            $respuesta->getBody()->write(json_encode(['error' => 'Datos inválidos'], JSON_UNESCAPED_UNICODE));
+            return $respuesta->withStatus(400);
+        }
+        $agrupados[$id] = ($agrupados[$id] ?? 0) + $cantidad;
+    }
+
+    $pdo = conectar();
+
+    try {
+        $pdo->beginTransaction();
+
+        $buscar = $pdo->prepare('SELECT id, nombre, stock FROM productos WHERE id = :id FOR UPDATE');
+        $descontar = $pdo->prepare('UPDATE productos SET stock = stock - :cantidad, updated_at = NOW() WHERE id = :id');
+
+        foreach ($agrupados as $id => $cantidad) {
+            $buscar->execute(['id' => $id]);
+            $producto = $buscar->fetch();
+
+            if (!$producto) {
+                throw new RuntimeException('Un producto del carrito ya no existe', 404);
+            }
+            if ($producto['stock'] < $cantidad) {
+                throw new RuntimeException('Stock insuficiente de ' . $producto['nombre'] . ': quedan ' . $producto['stock'], 409);
+            }
+
+            $descontar->execute(['cantidad' => $cantidad, 'id' => $id]);
+        }
+
+        $pdo->commit();
+    } catch (RuntimeException $e) {
+        $pdo->rollBack();
+        $respuesta->getBody()->write(json_encode(['error' => $e->getMessage()], JSON_UNESCAPED_UNICODE));
+        return $respuesta->withStatus($e->getCode());
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
+
+    $respuesta->getBody()->write(json_encode(['mensaje' => 'Compra simulada'], JSON_UNESCAPED_UNICODE));
+    return $respuesta;
+});
+
 $app->run();
